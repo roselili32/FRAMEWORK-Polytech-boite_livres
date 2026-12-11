@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Boite } from '../models/boite.model';
+import { Boite } from '../models/boite';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +16,7 @@ export class BoiteService {
   }
 
   getBoiteId(id: number): Observable<Boite> {
-    return this.http.get<Boite[]>(`${this.apiUrl}/${id}`);
+    return this.http.get<Boite>(`${this.apiUrl}/${id}`);
   }
 
   createBoite(boite: Boite): Observable<Boite> {

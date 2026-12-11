@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Boite } from '../models/boite.model';
+import { Coordonnees } from '../models/coordonnees';
 
 
 @Injectable ({
@@ -25,7 +25,7 @@ export class CoordonneesService {
     }
 
     updateCoordonnees(id : Number, coordonnees : Coordonnees): Observable<Coordonnees>{
-        return this.http.put<Coordonnees>('${this.apiUrl}/${id}');
+        return this.http.put<Coordonnees>('${this.apiUrl}/${id}', coordonnees);
     }
 
     deleteCoordonnees(id : Number) : Observable<void>{

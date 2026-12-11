@@ -1,5 +1,5 @@
 export interface Boite{
-    id: number;
+    id?: number;
     nom: string;
     quantite: number;
     description: string;
