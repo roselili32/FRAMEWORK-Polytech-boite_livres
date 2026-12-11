@@ -1,0 +1,43 @@
+<h2>{{ id ? 'Modifier l\'utilisateur' : 'Nouvel utilisateur' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="enregistrer()" class="formulaire">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Nom</mat-label>
+    <input matInput formControlName="nom">
+    <mat-error>Le nom est obligatoire</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Prénom</mat-label>
+    <input matInput formControlName="prenom">
+    <mat-error>Le prénom est obligatoire</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mail</mat-label>
+    <input matInput type="email" formControlName="mail">
+    <mat-error>Adresse mail invalide</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Username</mat-label>
+    <input matInput formControlName="username">
+    <mat-error>Le username est obligatoire</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mot de passe</mat-label>
+    <input matInput type="password" formControlName="password">
+    <mat-error>Le mot de passe est obligatoire</mat-error>
+  </mat-form-field>
+
+  @if (erreur()) {
+    <p class="erreur">{{ erreur() }}</p>
+  }
+
+  <div class="boutons">
+    <a mat-button routerLink="/utilisateurs">Annuler</a>
+    <button mat-flat-button type="submit">Enregistrer</button>
+  </div>
+</form>

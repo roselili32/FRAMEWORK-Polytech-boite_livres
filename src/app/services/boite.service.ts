@@ -3,31 +3,28 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Boite } from '../models/boite.model';
 
-@Injectable({
-  providedIn: 'root',
-})
-
+@Injectable({ providedIn: 'root' })
 export class BoiteService {
-  private apiUrl = 'http://localhost:8080/boite';
   private http = inject(HttpClient);
+  private apiUrl = '/api/boite';
 
-  getBoites(): Observable<Boite[]> {
+  getAll(): Observable<Boite[]> {
     return this.http.get<Boite[]>(this.apiUrl);
   }
 
-  getBoiteId(id: number): Observable<Boite> {
-    return this.http.get<Boite[]>(`${this.apiUrl}/${id}`);
+  getById(id: number): Observable<Boite> {
+    return this.http.get<Boite>(`${this.apiUrl}/${id}`);
   }
 
-  createBoite(boite: Boite): Observable<Boite> {
+  create(boite: Boite): Observable<Boite> {
     return this.http.post<Boite>(this.apiUrl, boite);
   }
 
-  deleteBoite(boite: Boite): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${boite.id}`);
+  update(id: number, boite: Boite): Observable<Boite> {
+    return this.http.put<Boite>(`${this.apiUrl}/${id}`, boite);
   }
 
-  updateBoite(boite: Boite): Observable<Boite> {
-    return this.http.put<Boite>(`${this.apiUrl}/${boite.id}`, boite);
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
