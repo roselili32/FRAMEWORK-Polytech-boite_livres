@@ -10,7 +10,7 @@ import { Boite } from '../models/boite.model';
 
 export class CoordonneesService {
     private apiUrl = 'http://localhost:8080/coordonnees';
-    privat http = inject(HttpClient);
+    private http = inject(HttpClient);
 
     getCoordonnees(): Observable<Coordonnees[]>{
         return this.http.get<Coordonnees[]>(this.apiUrl)
