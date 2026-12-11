@@ -1,5 +1,5 @@
 import { Component, output } from '@angular/core';
-import { Coordonnees } from '../models/coordonnees';
+import { Coordonnees } from '../../models/coordonnees';
 
 @Component({
   selector: 'app-coordonnees-form',

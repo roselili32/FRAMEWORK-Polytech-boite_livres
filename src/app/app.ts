@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { CoordonneesForm } from './coordonnees-form/coordonnees-form';
+import { CoordonneesForm } from './pages/coordonnees-form/coordonnees-form';
+import { BoiteForm } from './pages/boite-form/boite-form';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CoordonneesForm],
+  imports: [RouterOutlet, CoordonneesForm, BoiteForm],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
