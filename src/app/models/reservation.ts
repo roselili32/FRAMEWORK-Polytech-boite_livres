@@ -1,4 +1,4 @@
-export interface Boite {
+export interface Reservation {
   id?: number;
   reservation: number;
   dateDebut: string;
