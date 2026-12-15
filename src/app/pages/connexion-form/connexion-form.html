@@ -1,0 +1,22 @@
+<h2>Page de connexion</h2>
+<p>Vous devez être connecté pour accéder à la page</p>
+<form  [formGroup]="formConnexion" (ngSubmit)="connecter()" class="formulaire">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Username</mat-label>
+    <input matInput formControlName="username">
+    <mat-error></mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input matInput formControlName="password">
+    <mat-error></mat-error>
+  </mat-form-field>
+
+
+  <div class="boutons">
+    <a mat-button routerLink="/utilisateurs">Annuler</a>
+    <button mat-flat-button type="submit">LOGIN</button>
+  </div>
+</form>
