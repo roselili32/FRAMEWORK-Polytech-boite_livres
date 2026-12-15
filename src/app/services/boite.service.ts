@@ -8,8 +8,8 @@ import { Boite } from '../models/boite';
 })
 
 export class BoiteService {
-  private apiUrl = 'http://localhost:8080/boite';
   private http = inject(HttpClient);
+  private apiUrl = 'http://localhost:8080/boite';
 
   getBoites(): Observable<Boite[]> {
     return this.http.get<Boite[]>(this.apiUrl);

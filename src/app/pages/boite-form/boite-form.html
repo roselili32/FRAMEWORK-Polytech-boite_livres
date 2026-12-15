@@ -1,20 +1,20 @@
 <h2>Ajouter une boîte de lecture</h2>
 
-<form (ngSubmit)="onSubmit()">
+<form [formGroup]="boiteForm" (ngSubmit)="onSubmit()">
     <div>
         <label for="name">Nom de la boîte :</label>
-        <input id="name" name="nameStr" type="text" [(ngModel)]="nameStr" required />
+        <input id="name" type="text" formControlName="nom" />
     </div>
 
     <div>
         <label for="quantite">Quantité :</label>
-        <input id="quantite" name="quantiteNb" type="number" [(ngModel)]="quantiteNb" required />
+        <input id="quantite" type="number" formControlName="quantite" min="1" />
     </div>
 
     <div>
         <label for="description">Description :</label>
-        <input id="description" name="descriptionStr" type="text" [(ngModel)]="descriptionStr" />
+        <input id="description" type="text" formControlName="description" />
     </div>
 
-    <button type="submit">Ajouter</button>
+    <button type="submit" [disabled]="boiteForm.invalid">Ajouter</button>
 </form>
