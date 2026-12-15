@@ -6,15 +6,10 @@ import { Boite } from './models/boite';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CoordonneesForm, BoiteForm],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('projet-crud');
-
-
-  onBoiteCreated(boite: Boite): void {
-    console.log('Boîte reçue par le parent :', boite);
-  }
 }
