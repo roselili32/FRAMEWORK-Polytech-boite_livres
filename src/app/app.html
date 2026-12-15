@@ -1,11 +1,20 @@
-<mat-toolbar color="primary">
-  <span>Boîtes à livres - Tours</span>
-  <span class="espace"></span>
-  <a mat-button routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
-  <a mat-button routerLink="/connexion" routerLinkActive="actif">Connexion</a>
-  <!-- Plus tard : Boîtes, Réservations -->
-</mat-toolbar>
+<header>
+
+  <mat-toolbar color="primary">
+    <span>Boîtes à livres - Tours</span>
+    <span class="espace"></span>
+    <a mat-button routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
+    <a mat-button routerLink="/connexion" routerLinkActive="actif">Connexion</a>
+
+    <a mat-button routerLink="/boites">Liste des boîtes</a>
+    <a mat-button routerLink="/boites/new">Créer une boîte</a>
+    <!-- Plus tard : Boîtes, Réservations -->
+  </mat-toolbar>
+
+</header>
 
 <main class="contenu">
   <router-outlet />
 </main>
+
+

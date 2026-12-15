@@ -6,7 +6,7 @@ import { Boite } from '../models/boite';
 @Injectable({ providedIn: 'root' })
 export class BoiteService {
   private http = inject(HttpClient);
-  private apiUrl = '/api/boite';
+  private apiUrl = 'http://localhost:8080/boite';
 
   getAll(): Observable<Boite[]> {
     return this.http.get<Boite[]>(this.apiUrl);

@@ -1,36 +1,49 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Boite } from '../../models/boite'
+import { Component, inject, output } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { Boite } from '../../models/boite';
+import { BoiteService } from '../../services/boite.service';
 
 @Component({
   selector: 'app-boite-form',
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './boite-form.html',
   styleUrl: './boite-form.css',
 })
 export class BoiteForm {
-  nameStr = ''
-  quantiteNb: number | null = null;
-  descriptionStr = '';
+  private fb = inject(FormBuilder);
+  private boiteService = inject(BoiteService);
+  private router = inject(Router);
 
-  @Output() boiteCreated = new EventEmitter<Boite>();
+  boiteForm = this.fb.group({
+    nom: this.fb.nonNullable.control('', Validators.required),
+    quantite: this.fb.nonNullable.control(0, [Validators.required, Validators.min(1)]),
+    description: this.fb.nonNullable.control(''),
+  });
+  // Valeur initiale vide pour les strings, et null pour quantité
+  // Champ obligatoire pour nom et quantite, avec un minimum pour quantité
+
 
   onSubmit(): void {
-    if(!this.nameStr.trim() || this.quantiteNb === null)
-    {
+    if (this.boiteForm.invalid){
       return;
     }
 
+    const formValue = this.boiteForm.getRawValue();
     const newBoite: Boite = {
-      nom: this.nameStr.trim(),
-      quantite: this.quantiteNb,
-      description: this.descriptionStr.trim()
-    }
+      nom: formValue.nom,
+      quantite: formValue.quantite,
+      description: formValue.description,
+    };
 
-    this.boiteCreated.emit(newBoite);
 
-    this.nameStr = '';
-    this.quantiteNb = null;
-    this.descriptionStr = '';
+    this.boiteService.createBoite(newBoite).subscribe({
+      next: () => {
+        this.router.navigate(['/boites']); // à setup : pour aller vers la liste des boîtes à la création
+      },
+      error: (err) => {
+        console.error('Erreur lors de la création de la boîte :', err);
+      },
+    });
   }
 }
