@@ -37,7 +37,7 @@ export class BoiteForm {
     };
 
 
-    this.boiteService.createBoite(newBoite).subscribe({
+    this.boiteService.create(newBoite).subscribe({
       next: () => {
         this.router.navigate(['/boites']); // à setup : pour aller vers la liste des boîtes à la création
       },
