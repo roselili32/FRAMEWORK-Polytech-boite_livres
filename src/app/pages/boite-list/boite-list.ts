@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import {MatTableModule} from '@angular/material/table';
+import { MatTableModule } from '@angular/material/table';
 import { Boite } from '../../models/boite';
 import { BoiteService } from '../../services/boite.service';
 
@@ -15,7 +15,7 @@ export class BoiteList {
   displayedColumns: string[] = ['nom', 'quantite', 'description'];
 
   ngOnInit(): void {
-    this.boiteService.getBoites().subscribe({
+    this.boiteService.getAll().subscribe({
       next: (data) => {
         this.boites.set(data)
       },

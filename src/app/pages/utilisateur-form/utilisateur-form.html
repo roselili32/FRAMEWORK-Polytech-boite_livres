@@ -1,6 +1,6 @@
 <h2>{{ id ? 'Modifier l\'utilisateur' : 'Nouvel utilisateur' }}</h2>
 
-<form [formGroup]="form" (ngSubmit)="enregistrer()" class="formulaire">
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="formulaire">
 
   <mat-form-field appearance="outline">
     <mat-label>Nom</mat-label>

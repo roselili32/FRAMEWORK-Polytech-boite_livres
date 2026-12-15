@@ -38,7 +38,7 @@ export class UtilisateurForm implements OnInit {
     }
   }
 
-  enregistrer() {
+  onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched(); // affiche les erreurs sous les champs
       return;
