@@ -1,6 +1,10 @@
-<main class="main">
-<!--app-coordonnees-form></app-coordonnees-form -->
-<app-boite-form></app-boite-form>
-</main>
+<mat-toolbar color="primary">
+  <span>Boîtes à livres - Tours</span>
+  <span class="espace"></span>
+  <a mat-button routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
+  <!-- Plus tard : Boîtes, Réservations -->
+</mat-toolbar>
 
-<router-outlet />
+<main class="contenu">
+  <router-outlet />
+</main>
