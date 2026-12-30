@@ -1,18 +1,20 @@
 <h2>Page de connexion</h2>
 <p>Vous devez être connecté pour accéder à la page</p>
-<form  [formGroup]="formConnexion" (ngSubmit)="connecter()" class="formulaire">
+<form  [formGroup]="formConnexion" (ngSubmit)="onSubmit()" class="formulaire">
 
   <mat-form-field appearance="outline">
     <mat-label>Username</mat-label>
     <input matInput formControlName="username">
-    <mat-error></mat-error>
+    <mat-error>Le username est obligatoire</mat-error>
   </mat-form-field>
 
   <mat-form-field appearance="outline">
     <mat-label>Password</mat-label>
-    <input matInput formControlName="password">
-    <mat-error></mat-error>
+    <input matInput type="password" formControlName="password">
+    <mat-error>Le password est obligatoire</mat-error>
   </mat-form-field>
+
+  <p style="color: red">{{ message() }}</p>
 
 
   <div class="boutons">
