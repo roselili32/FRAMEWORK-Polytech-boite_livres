@@ -6,6 +6,14 @@
     </div>
 
     <aside>
-        <p>Cliquez sur une boîte</p>
+        @if (boiteSelected(); as boite) {
+        <h2>Boîte #{{ boite.id }}</h2>
+        <h3>{{ boite.nom }}</h3>
+        <p>Description :</p>
+        <p>{{ boite.description }}</p>
+        <p>Quantité restante : <b>{{ boite.quantite }}</b></p>
+        } @else {
+        <p><b>Cliquez sur une boîte</b></p>
+        }
     </aside>
 </section>

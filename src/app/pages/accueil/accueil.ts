@@ -1,6 +1,9 @@
-import { Component, AfterViewInit, inject } from '@angular/core';
+import { Component, AfterViewInit, inject, signal } from '@angular/core';
 import { CoordonneesService } from '../../services/coordonnees.service';
 import { Coordonnees } from '../../models/coordonnees';
+
+import { BoiteService } from '../../services/boite.service';
+import { Boite } from '../../models/boite';
 import * as L from 'leaflet';
 
 @Component({
@@ -10,11 +13,13 @@ import * as L from 'leaflet';
   styleUrl: './accueil.css',
 })
 export class Accueil implements AfterViewInit {
-  private map: any; // erreur ts(7008) qui interdit les non typage explicite
+  private map: any; // erreur ts(7008) qui interdit les non typage explicite d'où le :any
   private markersLayer = L.layerGroup();
 
   private coordonneesService = inject(CoordonneesService);
+  private boiteService = inject(BoiteService);
   
+  public boiteSelected = signal<Boite | null>(null);
 
   private initMap(): void {
     this.map = L.map('map', {
@@ -58,9 +63,21 @@ export class Accueil implements AfterViewInit {
       const latitudeMarker = Number(String(coordonnee.latitude).replace(',', '.')); // si lors de la création d'un boîte l'utilisateur enregistre la latitude et longitude avec un , cela se transformera automatiquement en . pour être compris par Leaflet
       const longitudeMarker = Number(String(coordonnee.longitude).replace(',', '.'));
 
-      L.marker([latitudeMarker, longitudeMarker])
-        .bindPopup(`<strong>Boîte #${coordonnee.boiteId}</strong>`)
-        .addTo(this.markersLayer);
+      const marker = L.marker([latitudeMarker, longitudeMarker]).addTo(this.markersLayer);
+
+      marker.on('click', () => {
+        this.boiteSelected.set(null);
+
+        this.boiteService.getById(coordonnee.boiteId).subscribe({
+          next: (boite: Boite) => {
+            this.boiteSelected.set(boite);
+            //console.log('Chargement de la boîte : ', this.boiteSelected());
+          },
+          error: (err) => {
+            console.error('Erreur chargement boîte :', err);
+          },
+        });
+      });
     }
   }
 }
