@@ -1,0 +1,25 @@
+section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+#map-frame {
+  border: 2px solid black;
+  height: 600px;
+}
+
+#map {
+  height: 100%;
+}
+
+aside {
+  border: 1px solid #ccc;
+  padding: 20px;
+
+  p {
+    text-align: center;
+    margin: 0;
+  }
+}
