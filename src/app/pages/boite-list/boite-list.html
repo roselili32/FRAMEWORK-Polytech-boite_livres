@@ -6,7 +6,7 @@
 
 } @else {
 
-<table mat-table [dataSource]="boites()" class="mat-elevation-z2">
+<table mat-table [dataSource]="boitesPaginees()" class="mat-elevation-z2">
     
     <ng-container matColumnDef="nom">
         <th mat-header-cell *matHeaderCellDef>Nom</th>
@@ -27,5 +27,14 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
 
 </table>
+
+<mat-paginator
+    [length]="boites().length"
+    [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[15, 20, 25]"
+    showFirstLastButtons
+    (page)="onPageChange($event)"
+/>
 
 }

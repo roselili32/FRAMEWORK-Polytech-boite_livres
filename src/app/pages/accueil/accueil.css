@@ -1,9 +1,17 @@
-section {
+/* SECTION */
+
+#carte {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 20px;
   box-sizing: border-box;
 }
+
+#liste-accueil {
+  margin-top: 50px;
+}
+
+/* CARTE */
 
 #map-frame {
   border: 2px solid black;
@@ -23,3 +31,5 @@ aside {
     margin: 0;
   }
 }
+
+/* Liste boîte */
