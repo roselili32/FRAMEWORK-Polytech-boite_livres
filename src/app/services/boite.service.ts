@@ -16,6 +16,10 @@ export class BoiteService {
     return this.http.get<Boite>(`${this.apiUrl}/${id}`);
   }
 
+  getNomBoite(): Observable<string[]> {
+    return this.http.get<string[]>(`${this.apiUrl}/noms`);
+  }
+
   create(boite: Boite): Observable<Boite> {
     return this.http.post<Boite>(this.apiUrl, boite);
   }

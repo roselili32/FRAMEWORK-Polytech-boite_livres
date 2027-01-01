@@ -5,6 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { ConnexionService } from '../../services/connexion.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-connexion-form',
@@ -17,22 +18,13 @@ export class ConnexionForm {
     private formBuilder = inject(FormBuilder);
     private connexionService = inject(ConnexionService);
     private router = inject(Router);
+    auth = inject(AuthService);
 
     formConnexion = this.formBuilder.group({
         username: this.formBuilder.nonNullable.control('', Validators.required),
         password: this.formBuilder.nonNullable.control('', Validators.required)
       });
 
-    /* onSubmit() : void {
-      if (this.formConnexion.invalid){
-        return;
-      }
-      const request = this.formConnexion.getRawValue();
-      this.connexionService.login(request).subscribe({
-      next: () => console.log('Connecté'),
-      //error: () => this.erreur.set('La connexion a échoué.'),
-    });
-    } */
 
     message = signal('');
 
@@ -43,10 +35,12 @@ export class ConnexionForm {
         return;
       }
 
-      //this.message.set('Connexion en cours...');
 
       this.connexionService.login(this.formConnexion.getRawValue()).subscribe({
-        next: () => this.message.set(`Connecté`),
+        next: () => {
+          this.auth.loggedIn();
+          this.router.navigateByUrl('/accueil');
+        },
         error : err => {
           if (err.status === 401) {
             this.message.set(`Username ou password incorrect`)
@@ -54,4 +48,11 @@ export class ConnexionForm {
         }
       });
     }
+
+    onDeconnexion() {
+      this.auth.loggedOut();
+      this.router.navigateByUrl('/accueil');
+    }
+    
 }
+

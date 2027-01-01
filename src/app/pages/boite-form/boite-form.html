@@ -1,20 +1,46 @@
-<h2>Ajouter une boîte de lecture</h2>
+@if (id == 0) {
+  <h2>Nouvelle boîte</h2>
+} @else {
+  <h2>Modifier la boîte</h2>
+}
 
-<form [formGroup]="boiteForm" (ngSubmit)="onSubmit()">
-    <div>
-        <label for="name">Nom de la boîte :</label>
-        <input id="name" type="text" formControlName="nom" />
-    </div>
+<form [formGroup]="boiteForm"  (ngSubmit)="onSubmit()" class="formulaire">
 
-    <div>
-        <label for="quantite">Quantité :</label>
-        <input id="quantite" type="number" formControlName="quantite" min="1" />
-    </div>
+    <mat-form-field class="example-full-width">
+        <mat-label>Nom de la boîte : </mat-label>
+        <input matInput type="text" formControlName="nom">
+        <mat-error>Le nom est obligatoire</mat-error>
+    </mat-form-field>
 
-    <div>
-        <label for="description">Description :</label>
-        <input id="description" type="text" formControlName="description" />
-    </div>
+    <mat-form-field class="example-full-width">
+        <mat-label>Quantité : </mat-label>
+        <input matInput type="number" formControlName="quantite" min="1">
+        <mat-error>La quantité est obligatoire</mat-error>
+    </mat-form-field>
 
-    <button type="submit" [disabled]="boiteForm.invalid">Ajouter</button>
+    <mat-form-field class="example-full-width">
+        <mat-label>Description : </mat-label>
+        <input matInput type="text" formControlName="description">
+        <mat-error>La description est obligatoire</mat-error>
+    </mat-form-field>
+
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Latitude</mat-label>
+        <input matInput formControlName="latitude">
+        <mat-error>La latitude est obligatoire</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="example-full-width">
+        <mat-label>Longitude</mat-label>
+        <input matInput formControlName="longitude">
+        <mat-error>La longitude est obligatoire</mat-error>
+    </mat-form-field>
+
+    <div class="boutons">
+    <a mat-button routerLink="/boites">Annuler</a>
+    <button mat-flat-button type="submit">Enregistrer</button>
+  </div>
 </form>
+
+

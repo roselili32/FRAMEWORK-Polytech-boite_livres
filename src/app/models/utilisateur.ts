@@ -3,6 +3,6 @@ export interface Utilisateur {
   nom: string;
   prenom: string;
   mail: string;
-  password?: string;
+  password: string;
   username: string;
 }

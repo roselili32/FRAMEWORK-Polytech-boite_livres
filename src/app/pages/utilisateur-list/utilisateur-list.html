@@ -3,7 +3,7 @@
   <a mat-flat-button routerLink="/utilisateurs/nouveau">+ Nouvel utilisateur</a>
 </div>
 
-<table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+<table mat-table [dataSource]="utilisateursAffiches()" >
 
   <ng-container matColumnDef="id">
     <th mat-header-cell *matHeaderCellDef>N°</th>
@@ -42,4 +42,4 @@
   <tr mat-row *matRowDef="let row; columns: colonnes"></tr>
 </table>
 
-<mat-paginator [pageSizeOptions]="[5, 10, 20]" [pageSize]="5" showFirstLastButtons></mat-paginator>
+<mat-paginator [length]="utilisateurs().length" [pageIndex]="pageIndex()" [pageSize]="pageSize()" [pageSizeOptions]="[5, 10, 25]" (page)="changerPage($event)"></mat-paginator>

@@ -1,0 +1,57 @@
+<div class="entete">
+  <h2>Réservations</h2>
+</div>
+
+
+@if (reservations().length === 0) {
+
+<p>Aucune réservation en base de données</p>
+
+} @else {
+
+<table mat-table [dataSource]="reservationsAffiches()" class="mat-elevation-z2">
+    
+    <ng-container matColumnDef="boite">
+        <th mat-header-cell *matHeaderCellDef>Boite</th>
+        <td mat-cell *matCellDef="let reserv">{{ getNomBoite(reserv.boiteId) }}</td>
+    </ng-container>
+
+    
+    <ng-container matColumnDef="utilisateur">
+        <th mat-header-cell *matHeaderCellDef>Utilisateur</th>
+        <td mat-cell *matCellDef="let reserv">{{ getMailUtilisateur(reserv.utilisateurId) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantite">
+        <th mat-header-cell *matHeaderCellDef>Quantité</th>
+        <td mat-cell *matCellDef="let reserv">{{ reserv.reservation }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dateDebut">
+        <th mat-header-cell *matHeaderCellDef>Date de début</th>
+        <td mat-cell *matCellDef="let reserv">{{ reserv.dateDebut }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="dateFin">
+        <th mat-header-cell *matHeaderCellDef>Date de fin</th>
+        <td mat-cell *matCellDef="let reserv">{{ reserv.dateFin }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let reserv">
+      <a mat-button [routerLink]="['/reservation', reserv.id]">Modifier</a>
+      <button mat-button (click)="supprimer(reserv)">Supprimer</button>
+    </td>
+  </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="colonnes"></tr>
+    <tr mat-row *matRowDef="let row; columns: colonnes;"></tr>
+
+</table>
+<mat-paginator [length]="100"
+              [pageSize]="10"
+              [pageSizeOptions]="[5, 10, 25, 100]"
+              aria-label="Select page" />
+
+}

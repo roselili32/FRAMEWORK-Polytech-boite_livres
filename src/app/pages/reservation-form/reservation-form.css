@@ -1,0 +1,12 @@
+/* .formulaire { display: flex; flex-direction: column; max-width: 400px; } */
+.boutons { display: flex; gap: 2px; justify-content: flex-end; }
+.erreur { color: #c62828; }
+.formulaire {
+display: flex; flex-direction: column;
+  min-width: 150px;
+  max-width: 400px;
+  width: 100%;
+}
+.example-full-width {
+  width: 100%;
+}

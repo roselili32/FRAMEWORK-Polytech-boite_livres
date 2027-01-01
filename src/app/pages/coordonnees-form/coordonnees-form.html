@@ -1,6 +1,33 @@
-<p>Entrer une latitude : </p>
-<input #latitude type="text">
-<p>Entrer une longitude : </p>
-<input #longitude type="text">
-<br><br>
-<button type="submit">Ajouter les coordonnees </button>
+<form  [formGroup]="formCoordonnees" (ngSubmit)="onSubmit()" class="formulaire">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Latitude</mat-label>
+    <input matInput formControlName="latitude">
+    <mat-error>La latitude est obligatoire</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Longitude</mat-label>
+    <input matInput formControlName="longitude">
+    <mat-error>La longitude est obligatoire</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>BoiteId</mat-label>
+    <mat-select formControlName="boiteId">
+    @for (boite of boites(); track boite.id) {
+        <mat-option [value]="boite.id">{{ boite.nom }}</mat-option>
+    }
+    </mat-select>
+    <mat-error>La boite est obligatoire</mat-error>
+  </mat-form-field>
+  
+
+  
+
+  <div class="boutons">
+    <a mat-button routerLink="/accueil">Annuler</a>
+    <button mat-flat-button type="submit">AJOUTER</button>
+  </div>
+
+  </form>
