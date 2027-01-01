@@ -12,7 +12,7 @@ export class UtilisateurService {
     return this.http.get<Utilisateur[]>(this.url);
   }
 
-    getById(id: number): Observable<Utilisateur> {
+  getById(id: number): Observable<Utilisateur> {
     return this.http.get<Utilisateur>(`${this.url}/${id}`);
   }
 

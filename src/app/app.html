@@ -4,21 +4,26 @@
     <p>Boîtes à livres - Tours</p>
     <span></span>
     <a mat-button routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
-    <a mat-button routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
     
 
-    <a mat-button routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
-    <a mat-button routerLink="/connexion" routerLinkActive="actif">Connexion</a>
-    <a mat-button routerLink="/boites" routerLinkActive="actif">Liste des boîtes</a>
-    <a mat-button routerLink="/utilisateurs" routerLinkActive="actif">Liste des utilisateurs</a>
-    <a mat-button routerLink="/reservation" routerLinkActive="actif">Réservation</a>
-    <a mat-button routerLink="/reservations" routerLinkActive="actif">Liste des réservations</a>
-    
-    
-    <a mat-button routerLink="/boites/new" routerLinkActive="actif">Créer une boîte</a>
+    <a mat-button routerLink="/boites" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Liste des boîtes</a>
+    <a mat-button routerLink="/utilisateurs" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Liste des utilisateurs</a>
+    <a mat-button routerLink="/reservations" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Liste des réservations</a>
 
-    <a mat-button routerLink="/connexion" routerLinkActive="actif" id="connexion">Connexion</a>
-    <!-- Plus tard : Boîtes, Réservations -->
+
+
+    @if (auth.authenticated()) {
+
+      <a mat-button routerLink="/reservations/new" routerLinkActive="actif">Faire une réservation</a>
+          
+      <a mat-button routerLink="/boites/new" routerLinkActive="actif">Créer une boîte</a>
+
+      <a mat-button type="button" (click)="deconnexion()" id="connexion">Se déconnecter</a>
+    } @else {
+      <a mat-button routerLink="/connexion" routerLinkActive="actif" id="connexion">Connexion</a>
+    }
+
+
   </mat-toolbar>
 
 </header>

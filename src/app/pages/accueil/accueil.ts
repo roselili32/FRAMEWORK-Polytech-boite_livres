@@ -5,6 +5,8 @@ import { Coordonnees } from '../../models/coordonnees';
 import { BoiteService } from '../../services/boite.service';
 import { Boite } from '../../models/boite';
 import { BoiteList } from '../boite-list/boite-list';
+
+import { AuthService } from '../../services/auth.service';
 import * as L from 'leaflet';
 
 @Component({
@@ -19,6 +21,7 @@ export class Accueil implements AfterViewInit {
 
   private coordonneesService = inject(CoordonneesService);
   private boiteService = inject(BoiteService);
+  protected auth = inject(AuthService);
   
   public boiteSelected = signal<Boite | null>(null);
 
