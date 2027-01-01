@@ -4,11 +4,12 @@ import { Coordonnees } from '../../models/coordonnees';
 
 import { BoiteService } from '../../services/boite.service';
 import { Boite } from '../../models/boite';
+import { BoiteList } from '../boite-list/boite-list';
 import * as L from 'leaflet';
 
 @Component({
   selector: 'app-accueil',
-  imports: [],
+  imports: [BoiteList],
   templateUrl: './accueil.html',
   styleUrl: './accueil.css',
 })

@@ -1,8 +1,11 @@
 <header>
 
-  <mat-toolbar color="primary">
-    <span>Boîtes à livres - Tours</span>
-    <span class="espace"></span>
+  <mat-toolbar id="nav-toolbar">
+    <p>Boîtes à livres - Tours</p>
+    <span></span>
+    <a mat-button routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a mat-button routerLink="/utilisateurs" routerLinkActive="actif">Utilisateurs</a>
+    
 
     <a mat-button routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
     <a mat-button routerLink="/connexion" routerLinkActive="actif">Connexion</a>
@@ -13,13 +16,20 @@
     
     
     <a mat-button routerLink="/boites/new" routerLinkActive="actif">Créer une boîte</a>
+
+    <a mat-button routerLink="/connexion" routerLinkActive="actif" id="connexion">Connexion</a>
     <!-- Plus tard : Boîtes, Réservations -->
   </mat-toolbar>
 
 </header>
 
-<main class="contenu">
+<main>
   <router-outlet />
 </main>
 
-
+<footer>
+  <div>
+    <span>Boîtes à livres - Tours</span>
+    <span>Groupe 9 : Juliette BEZARD, Camille GAILLARD, Rose Liliane NDODOKI BONNY</span>
+  </div>
+</footer>

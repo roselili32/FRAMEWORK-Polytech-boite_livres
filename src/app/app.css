@@ -1,3 +1,86 @@
-.espace { flex: 1; }
-.actif { font-weight: bold; text-decoration: underline; }
-.contenu { padding: 12px; }
+
+main {
+    margin: 20px;
+    width: 80%;
+    max-width: 1600px;
+    margin: 20px auto;
+}
+
+#nav-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 20px;
+    height: 58px;
+    margin-bottom: 50px;
+    background-color: #2f5d46;
+    color: #f4f8f5;
+    box-shadow: 0 12px 8px 2px rgba(20, 45, 32, 0.14);
+
+    p {
+        font-size: 18px;
+        letter-spacing: 0.2px;
+        font-weight: 500;
+    }
+
+    span {
+        flex : 1
+    }
+
+    a {
+        position: relative;
+        font-size: 14.5px;
+        font-weight: 400;
+        color: #eef5f0;
+        transition: all 0.18s ease;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+    }
+
+    a.actif {
+        background-color: transparent;
+        color: #ffffff;
+        font-weight: 500;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 4px;
+            height: 3px;
+            border-radius: 999px;
+            background-color: #d9f2e3;
+        }
+
+    }
+
+    #connexion {
+        background-color: #b6dc85;
+        color: #1f2a22;
+
+        &.actif::after {
+            all: unset;
+        }
+    }
+}
+
+footer {
+    margin-top: auto;
+    background-color: #244836;
+    color: #e6f2ea;
+
+    div {
+        width: 80%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 15px;
+    }
+}
