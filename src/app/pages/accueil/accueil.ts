@@ -84,4 +84,18 @@ export class Accueil implements AfterViewInit {
       });
     }
   }
+
+
+  // Fonction du bouton Visualiser de la liste
+
+  visualiserFonctionAccueil(boite: Boite): void {
+    this.boiteSelected.set(boite);
+
+    if (boite.id) {
+      this.boiteService.getById(boite.id).subscribe({
+        next: (boiteSelectedInList) => this.boiteSelected.set(boiteSelectedInList),
+        error: (err) => console.error('Erreur chargement boîte :', err),
+      });
+    }
+  }
 }

@@ -28,6 +28,7 @@
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let boite">
             <button mat-button type="button" (click)="visualiser.emit(boite)">
+                <!-- est relié à l'accueil via le selector de accueil.ts -->
                 Visualiser
             </button>
         </td>
