@@ -1,6 +1,10 @@
-.entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-table { width: 100%; }
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px; 
+}
 
-.mat-mdc-table, .mat-mdc-paginator {
-  background-color: unset !important;
+table {
+  width: 100%; 
 }

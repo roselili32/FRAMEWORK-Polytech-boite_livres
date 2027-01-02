@@ -1,2 +1,10 @@
-.entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-table { width: 100%; }
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px; 
+}
+
+table {
+  width: 100%; 
+}

@@ -3,3 +3,13 @@
 body {
     background-color: #eef5f0;
 }
+
+/* MatTable */
+
+.mat-mdc-table .mat-mdc-button {
+    color: #15803d !important;
+}
+
+.mat-mdc-table, .mat-mdc-paginator {
+    background-color: unset !important;
+}
