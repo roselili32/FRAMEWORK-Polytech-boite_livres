@@ -5,6 +5,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
 import { ConnexionService } from '../../services/connexion.service';
+import { UtilisateurService } from '../../services/utilisateur.service';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -17,6 +18,7 @@ export class ConnexionForm {
 
     private formBuilder = inject(FormBuilder);
     private connexionService = inject(ConnexionService);
+    private utilisateurService = inject(UtilisateurService);
     private router = inject(Router);
     auth = inject(AuthService);
 
@@ -38,8 +40,33 @@ export class ConnexionForm {
 
       this.connexionService.login(this.formConnexion.getRawValue()).subscribe({
         next: () => {
-          this.auth.loggedIn();
-          this.router.navigateByUrl('/accueil');
+
+          const username = this.formConnexion.controls.username.value; // on récupère le username puis on cherche l'id qui correspond pour l'enregistrer
+
+          this.utilisateurService.getAll().subscribe({
+            next: users => {
+              let userId;
+
+              for (const user of users) {
+                if (user.username === username) {
+                  userId = user;
+                  break;
+                }
+              }
+
+              if (userId) {
+                sessionStorage.setItem('utilisateurId', String(userId.id));
+              }
+
+              this.auth.loggedIn();
+              this.router.navigateByUrl('/accueil');
+            },
+            error: () => {
+              // echec du getAll, on se connecte sans le sessionstorage
+              this.auth.loggedIn();
+              this.router.navigateByUrl('/accueil');
+            }
+          });
         },
         error : err => {
           if (err.status === 401) {
@@ -50,6 +77,7 @@ export class ConnexionForm {
     }
 
     onDeconnexion() {
+      sessionStorage.removeItem('utilisateurId');
       this.auth.loggedOut();
       this.router.navigateByUrl('/accueil');
     }

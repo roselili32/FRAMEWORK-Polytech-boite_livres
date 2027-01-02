@@ -14,7 +14,7 @@
             <p>Quantité restante : <b>{{ boite.quantite }}</b></p>
 
             @if (auth.authenticated()) {
-            <a>
+            <a mat-flat-button routerLink="/reservations/new" [queryParams]="{ boiteId: boite.id }">
                 Réserver
             </a>
             }

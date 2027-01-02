@@ -42,9 +42,10 @@ export class ReservationForm {
 
   private params = toSignal(this.route.paramMap);  // voir CM2 frontend page "Reactive Route Parameters"
   reservationId = computed(() => this.params()?.get('id') ?? '');
-
+  private queryParams = toSignal(this.route.queryParamMap);
 
   ngOnInit() {
+    // Cas 1 : on modifie une réservation déjà existante si l'id existe (/reservations/:id)
     if (this.reservationId() != '') { //on vérifie s'il y a un id dans l'URL, ce qui veut dire que c'est une modification
       this.id = Number(this.reservationId());
 
@@ -55,6 +56,19 @@ export class ReservationForm {
         this.reservationForm.controls.dateDebut.setValue(reservation.dateDebut);
         this.reservationForm.controls.dateFin.setValue(reservation.dateFin);
       });
+    } else {
+      // Cas 2 : on crée une réservation à partir de rien (il n'y a pas d'id (/reservations/new))
+      const boiteIdParam = this.queryParams()?.get('boiteId');
+
+      // Cas 3 : on crée une réservation via le bouton réserver de la page d'accueil, et donc on pré-remplit les champs
+      // (/reservations/new?boiteId=3)
+      if (boiteIdParam) {
+        this.reservationForm.controls.boiteId.setValue(Number(boiteIdParam));
+        const userId = sessionStorage.getItem('utilisateurId');
+        if (Number(userId)) {
+          this.reservationForm.controls.utilisateurId.setValue(Number(userId));
+        }
+      }
     }
   }
 

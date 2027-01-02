@@ -9,7 +9,6 @@ export class ConnexionService {
   private http = inject(HttpClient);
   private apiUrl = '/api/connexion';
 
-
   getById(id: number): Observable<Boite> {
     return this.http.get<Boite>(`${this.apiUrl}/${id}`);
   }

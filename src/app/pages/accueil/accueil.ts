@@ -7,11 +7,13 @@ import { Boite } from '../../models/boite';
 import { BoiteList } from '../boite-list/boite-list';
 
 import { AuthService } from '../../services/auth.service';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
 import * as L from 'leaflet';
 
 @Component({
   selector: 'app-accueil',
-  imports: [BoiteList],
+  imports: [BoiteList, RouterLink, MatButtonModule],
   templateUrl: './accueil.html',
   styleUrl: './accueil.css',
 })

@@ -6,7 +6,7 @@ body {
 
 /* MatTable */
 
-.mat-mdc-table .mat-mdc-button {
+.mat-mdc-table .mat-mdc-button:not(:disabled) {
     color: #15803d !important;
 }
 
